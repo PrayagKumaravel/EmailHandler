@@ -18,10 +18,10 @@ public class EmailEntity extends BaseEntity{
     private Long id;
 
     @Email
-    private String from;
+    private String sender;
 
     @Email
-    private String to;
+    private String receiver;
 
     @Column(columnDefinition = "TEXT", length = 5000)
     private String request;

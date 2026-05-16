@@ -30,7 +30,7 @@ public class EmailGenerationService {
     public ResponseWrapperDto ProcessMail(EmailRequestDto emailRequestDto){
 
         String content=GenerateContent(emailRequestDto.getContent(),emailRequestDto.getMood());
-        String responseContent=ParseTheResponse(HitTheApi(GenerateGroqRequest(emailRequestDto.getContent(),emailRequestDto.getModel())));
+        String responseContent=ParseTheResponse(HitTheApi(GenerateGroqRequest(content,emailRequestDto.getModel())));
         return ResponseWrapperDto.builder()
                 .status(200L)
                 .message("Content generation was successfully")
@@ -100,7 +100,9 @@ Mood:
 
     public String ParseTheResponse(GroqResponseDto groqResponseDto){
 
-        return groqResponseDto.getChoices().get(0).getMessage().getContent();
+        return groqResponseDto.getChoices()!=null?
+                groqResponseDto.getChoices().get(0).getMessage().getContent()
+                :"";
     }
 }
 
